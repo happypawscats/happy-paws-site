@@ -1,11 +1,11 @@
 ---
-title: "Happy Paws to feature on BBC Banbury"
+title: "Happy Paws on BBC Banbury"
 date: 2026-02-05
-date_text: "5 February [year]"
+date_text: "5 February"
 author: ""
-summary: "We are extremely excited to announce that our rescue will be featured on BBC Banbury on 5th February."
+summary: "Gabriel Wilson, who helps represent Happy Paws in Banbury, spoke on BBC Banbury about the cats and how he helps make lives better in the community."
 image: "/images/cat-tabby-folded-ears.jpg"
 image_alt: "A brown tabby cat with folded ears and closed eyes, resting against a white cushion"
 ---
 
-We are extremely excited to announce that our rescue will be featured on BBC Banbury on 5th February.
+Happy Paws was on BBC Banbury. Gabriel Wilson, who helps represent Happy Paws in Banbury, spoke about the cats and about how he helps make lives better in the community.

@@ -13,7 +13,7 @@
     "alt": "A black-and-white tuxedo cat sitting on a wooden floor, looking up"
   },
   "s2": {
-    "h2": "Four ways \nto give",
+    "h2": "Five ways \nto give",
     "h3": "Donate",
     "p": "It costs, on average, £200 to rehome a cat. Donations help us to keep helping the cats that need us. Give once, or every month.",
     "btn": "Donate",
@@ -25,7 +25,10 @@
     "link2": "Talk to us",
     "h34": "Wish list",
     "p4": "We are always in need of supplies, so we have set up a Wish List on Amazon. It is an easy way for our supporters to donate the products we really need.",
-    "link3": "Open our Wish List"
+    "link3": "Open our Wish List",
+    "h35": "Shop our Vinted",
+    "p5": "Vinted is our main way of raising money. Everything we sell there helps pay for the cats’ care.",
+    "link4": "Visit our Vinted shop"
   },
   "s3": {
     "h2": "==£200 is ==what it costs us, on average, to rehome one cat",

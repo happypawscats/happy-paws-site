@@ -17,23 +17,23 @@
     "list": [
       {
         "dt": "How long",
-        "dd": "[A few weeks to a few months: confirm]"
+        "dd": "Until a home is found. That can be a couple of days, a couple of weeks or a few months."
       },
       {
         "dt": "We provide",
-        "dd": "[Food, litter, vet care and support: confirm]"
+        "dd": "Everything a foster carer needs: toys, a scratch post, food, litter and litter trays. We give you any support you need, and we teach you how to look after the cat while they are with you."
       },
       {
         "dt": "You provide",
-        "dd": "[A quiet room, time and kindness]"
+        "dd": "A safe, calm place, time and kindness."
       },
       {
         "dt": "Who can foster",
-        "dd": "[Requirements: age, space, other pets, experience]"
+        "dd": "Anyone over 18. You do not need any experience. Ideally your home is not already full of pets."
       },
       {
         "dt": "Where",
-        "dd": "[Stockton, Birmingham, Banbury and nearby]"
+        "dd": "Stockton, Birmingham and Banbury."
       }
     ]
   },
@@ -46,8 +46,8 @@
     "p": "If you would like to help us by fostering, please fill in our application. We would love to talk to you.",
     "btn": "Apply to foster",
     "p2": "Would you rather talk first? [Get in touch](/contact/).",
-    "text": "You tell us a little about your home.",
-    "text2": "We chat, and [describe the home visit or check].",
-    "text3": "You meet your first foster cat."
+    "text": "You apply and tell us a little about your home.",
+    "text2": "We do a home check.",
+    "text3": "We find a cat who is right for you to foster."
   }
 }

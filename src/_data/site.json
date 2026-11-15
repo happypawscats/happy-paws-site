@@ -36,13 +36,15 @@
     "note": "Where the contact and newsletter forms send their answers. Leave empty while testing: forms then go straight to the thank-you page and send nothing. On Netlify, set this to / to use Netlify Forms. Adoption and foster applications do not use this: they go through the Pawlytics forms (see applications)."
   },
   "social": {
-    "facebook": "",
+    "facebook": "https://www.facebook.com/stocktoncatrescue",
     "instagram": "",
     "tiktok": ""
   },
-  "wishlist": "",
+  "wishlist": "https://www.amazon.co.uk/hz/wishlist/ls/NIP6D5C7IX97",
   "notes": {
-    "social": "Paste each social page address between the quotes. Until one is filled in, its link in the footer shows [add link].",
-    "wishlist": "Paste the Amazon wish list address here. Until then the Open the wish list buttons do nothing."
-  }
+    "social": "Paste each social page address between the quotes. Until one is filled in, its link is left out of the footer and the contact page. Instagram and TikTok are not used at the moment, so they stay empty.",
+    "wishlist": "The Amazon wish list address, copied from the old Wix site on 15 November 2026. Check that it still opens the list. While this is empty, the wish list links on the site are left out.",
+    "vinted": "The Happy Paws Vinted shop. While this is empty, the Vinted links on the site are left out."
+  },
+  "vinted": "https://www.vinted.co.uk/member/3149203671"
 }

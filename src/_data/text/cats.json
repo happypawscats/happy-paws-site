@@ -12,7 +12,7 @@
     "button6": "Kitten",
     "button7": "Adult",
     "button8": "Senior",
-    "p2": "All adoptions are subject to a home check and an adoption donation. [See how adoption works](#how)"
+    "p2": "All adoptions are subject to a home check and an adoption fee. [See how adoption works](#how)"
   },
   "s2": {
     "text": "Reserved",
@@ -38,18 +38,18 @@
       },
       {
         "h3": "2. Apply to adopt",
-        "p": "Use the Apply button on the cat's page to fill in our application form, with a little about yourself and the home you could offer. You can ask us a question there too.",
-        "p2": "[We aim to reply within X days.]"
+        "p": "Use the Apply button on the cat's page to fill in our application form, with a little about yourself and the home you could offer.",
+        "p2": "You can ask us a question there too."
       },
       {
         "h3": "3. Home check",
-        "p": "A volunteer checks that your home is safe and suitable. All adoptions are subject to a home check.",
-        "p2": "[What to expect, and roughly how long it takes.]"
+        "p": "We ask you to film your home and garden and send us the video.",
+        "p2": "All adoptions are subject to a home check."
       },
       {
         "h3": "4. Welcome them home",
-        "p": "Pay the adoption donation and take your new family member home.",
-        "p2": "Adoption donation: [£ amount]. [What it covers.]"
+        "p": "Pay the adoption fee and take your new family member home.",
+        "p2": "Every adoption comes with an adoption fee."
       }
     ],
     "btn": "Read the full guide"

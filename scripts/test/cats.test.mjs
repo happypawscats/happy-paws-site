@@ -78,7 +78,7 @@ test('anything left empty gets the same plain defaults the Pawlytics sync uses',
   assert.equal(smokey.colour, 'Not recorded');
   assert.equal(smokey.good_with, 'Ask us');
   assert.equal(smokey.health, 'Ask us');
-  assert.equal(smokey.donation, 'Ask us');
+  assert.equal(smokey.donation, '£100');
   assert.equal(smokey.reserved, true);
   const mittens = list.find((c) => c.name === 'Mittens');
   assert.match(mittens.story[0], /Mittens is looking for a loving home/);

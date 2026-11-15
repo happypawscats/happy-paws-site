@@ -91,11 +91,11 @@ collections:
     widget: string
     required: false
     hint: 'For example “Neutered, vaccinated and microchipped”. If you leave it empty the page says “Ask us”.'
-  - label: Adoption donation
+  - label: Adoption fee
     name: donation
     widget: string
     required: false
-    hint: 'For example “£60”. If you leave it empty the page says “Ask us”.'
+    hint: 'For example “£100”. If you leave it empty the page says “£100”.'
   - label: Date they came to us
     name: listed
     widget: datetime
@@ -205,6 +205,7 @@ collections:
         hint: Describe the photo in one short sentence, for people who cannot see it.
     - label: 'Section 2: Cats looking for a home'
       name: s2
+      hint: 'The cats shown here come from the Cats section. The first two with photos appear large and the next five are listed beside them. This whole section is hidden until a cat has a photo.'
       widget: object
       collapsed: true
       fields:
@@ -218,53 +219,9 @@ collections:
       - label: 'Link: “See all cats”'
         name: link
         widget: string
-      - label: 'Photo: “A ginger-and-white kitten sitting…”'
-        name: img
-        widget: image
-        choose_url: false
-        hint: Use a photo under 1 MB if you can (the editing guide shows how to shrink one).
-      - label: Photo description (for screen readers)
-        name: alt
-        widget: text
-        hint: Describe the photo in one short sentence, for people who cannot see it.
-      - label: 'Text: “Cat name”'
-        name: text
-        widget: string
-      - label: 'Text 2: “Age”'
-        name: text2
-        widget: string
-      - label: 'Photo 2: “A fluffy calico cat with green eye…”'
-        name: img2
-        widget: image
-        choose_url: false
-        hint: Use a photo under 1 MB if you can (the editing guide shows how to shrink one).
-      - label: Photo description (for screen readers) 2
-        name: alt2
-        widget: text
-        hint: Describe the photo in one short sentence, for people who cannot see it.
-      - label: 'Text 3: “Cat name”'
-        name: text3
-        widget: string
-      - label: 'Text 4: “Age”'
-        name: text4
-        widget: string
       - label: 'Text 5: “Also looking for a home”'
         name: text5
         widget: string
-      - label: Rows
-        name: list
-        widget: list
-        fields:
-        - label: Text
-          name: text
-          widget: string
-        - label: Text 2
-          name: text2
-          widget: string
-        summary: '{{fields.text}}'
-        allow_add: true
-        label_singular: row
-        hint: 'Use the Add button to add another, drag the two short lines at the top of an item to reorder, and the × to remove one. The page lays them out for you.'
     - label: 'Section 3: How adoption works'
       name: s3
       widget: object
@@ -336,8 +293,10 @@ collections:
       - label: 'Paragraph 2: “Monthly gifts come in set amounts. For…”'
         name: p2
         widget: string
-      - label: 'Text: “What £5 a month covers: add a real cos…”'
+      - label: 'Text: “Food, litter and cleaning supplies to…”'
         name: text
+        required: false
+        hint: 'Shown under the amounts. Leave empty to show nothing until an amount has a line in "What each gift pays for".'
         widget: string
       - label: 'Text 2: “Give £5 a month”'
         name: text2
@@ -396,6 +355,15 @@ collections:
         widget: string
       - label: 'Link 4: “Get involved”'
         name: link4
+        widget: string
+      - label: 'Subheading 5: “Shop our Vinted”'
+        name: h35
+        widget: string
+      - label: 'Paragraph 6: “Vinted is our main way of raising mone…”'
+        name: p6
+        widget: text
+      - label: 'Link 5: “Visit our Vinted shop”'
+        name: link5
         widget: string
     - label: 'Section 6: Happy Paws Cat Rescue began with a simple '
       name: s6
@@ -493,7 +461,7 @@ collections:
       - label: 'Button: “Sign up”'
         name: button
         widget: string
-      - label: 'Paragraph 2: “Short privacy note: how we''ll use your…”'
+      - label: 'Paragraph 2: “We only use your email address to send…”'
         name: p2
         widget: string
   - name: about
@@ -549,7 +517,7 @@ collections:
       - label: 'Paragraph: ““I’ve had a passion for helping cats a…”'
         name: p
         widget: text
-      - label: 'Paragraph 2: “Katrina, founder”'
+      - label: 'Paragraph 2: “Katrina Rose, founder”'
         name: p2
         widget: string
       - label: 'Paragraph 3: “Our team is made up of dedicated volun…”'
@@ -566,7 +534,7 @@ collections:
       - label: 'Subheading: “Rescue”'
         name: h3
         widget: string
-      - label: 'Paragraph: “We take in strays and cats in need. Ad…”'
+      - label: 'Paragraph: “We take in strays and cats in need. So…”'
         name: p
         widget: string
       - label: 'Subheading 2: “Rehabilitate”'
@@ -598,19 +566,19 @@ collections:
       - label: 'Subheading: “Stockton”'
         name: h3
         widget: string
-      - label: 'Paragraph: “Area covered, and a line on how we hel…”'
+      - label: 'Paragraph: “Where Happy Paws is based.”'
         name: p
         widget: string
       - label: 'Subheading 2: “Birmingham”'
         name: h32
         widget: string
-      - label: 'Paragraph 2: “Area covered, and a line on how we hel…”'
+      - label: 'Paragraph 2: “We have foster homes here too.”'
         name: p2
         widget: string
       - label: 'Subheading 3: “Banbury”'
         name: h33
         widget: string
-      - label: 'Paragraph 3: “Area covered, and a line on how we hel…”'
+      - label: 'Paragraph 3: “We have foster homes here too.”'
         name: p3
         widget: string
     - label: 'Section 5: The people behind it'
@@ -780,7 +748,7 @@ collections:
       - label: 'Subheading 3: “Chat with us”'
         name: h33
         widget: string
-      - label: 'Paragraph 4: “We get to know you and the kind of cat…”'
+      - label: 'Paragraph 4: “We usually reply within 24 hours. We g…”'
         name: p4
         widget: text
       - label: 'Subheading 4: “Home check”'
@@ -795,12 +763,12 @@ collections:
       - label: 'Paragraph 6: “Once the home check is approved and th…”'
         name: p6
         widget: text
-    - label: 'Section 3: The adoption donation'
+    - label: 'Section 3: The adoption fee'
       name: s3
       widget: object
       collapsed: true
       fields:
-      - label: 'Heading: “The adoption donation”'
+      - label: 'Heading: “The adoption fee”'
         name: h2
         widget: text
         hint: A new line starts a new line on the page.
@@ -809,6 +777,7 @@ collections:
         widget: text
       - label: Facts
         name: list
+        required: false
         widget: list
         fields:
         - label: Label
@@ -821,8 +790,10 @@ collections:
         allow_add: true
         label_singular: fact
         hint: 'Use the Add button to add another, drag the two short lines at the top of an item to reorder, and the × to remove one. The page lays them out for you.'
-      - label: 'Paragraph 2: “How we take the payment: method. Add r…”'
+      - label: 'Paragraph 2: “You can pay by bank transfer to the Ha…”'
         name: p2
+        required: false
+        hint: 'Leave empty to leave this line out.'
         widget: string
     - label: 'Section 4: “Throughout this process, we were never '
       name: s4
@@ -850,6 +821,7 @@ collections:
         hint: A new line starts a new line on the page.
       - label: Questions and answers
         name: list
+        required: false
         widget: list
         fields:
         - label: Question
@@ -906,7 +878,7 @@ collections:
       - label: 'Paragraph: “Cats and kittens looking for a home in…”'
         name: p
         widget: text
-      - label: 'Line under the paragraph: “Not near us? We can transport a cat anywhere for the right home.”'
+      - label: 'Line under the paragraph: “Not near us? We can transport a cat an…”'
         name: transport
         widget: text
         hint: Bold is written as **bold words**.
@@ -1026,7 +998,7 @@ collections:
       - label: 'Paragraph: “Tell us a little about yourself and th…”'
         name: p
         widget: text
-      - label: 'Paragraph 2: “We usually reply within X days. Not su…”'
+      - label: 'Paragraph 2: “Not sure yet? See how adoption works o…”'
         name: p2
         widget: text
         hint: Links are written as [words to click](https://address).
@@ -1149,13 +1121,13 @@ collections:
         name: p2
         widget: string
         hint: Links are written as [words to click](https://address).
-      - label: 'Text: “You tell us a little about your home.”'
+      - label: 'Text: “You apply and tell us a little about y…”'
         name: text
         widget: string
-      - label: 'Text 2: “We chat, and describe the home visit o…”'
+      - label: 'Text 2: “We do a home check.”'
         name: text2
         widget: string
-      - label: 'Text 3: “You meet your first foster cat.”'
+      - label: 'Text 3: “We find a cat who is right for you to…”'
         name: text3
         widget: string
   - name: foster_apply
@@ -1254,12 +1226,12 @@ collections:
         name: alt
         widget: text
         hint: Describe the photo in one short sentence, for people who cannot see it.
-    - label: 'Section 2: Four ways to give'
+    - label: 'Section 2: Five ways to give'
       name: s2
       widget: object
       collapsed: true
       fields:
-      - label: 'Heading: “Four ways to give”'
+      - label: 'Heading: “Five ways to give”'
         name: h2
         widget: text
         hint: A new line starts a new line on the page.
@@ -1298,6 +1270,15 @@ collections:
         widget: text
       - label: 'Link 3: “Open our Wish List”'
         name: link3
+        widget: string
+      - label: 'Subheading 5: “Shop our Vinted”'
+        name: h35
+        widget: string
+      - label: 'Paragraph 5: “Vinted is our main way of raising mone…”'
+        name: p5
+        widget: text
+      - label: 'Link 4: “Visit our Vinted shop”'
+        name: link4
         widget: string
     - label: 'Section 3: £200 is what it costs us, on average, to r'
       name: s3
@@ -1385,20 +1366,26 @@ collections:
       - label: 'Text 9: “£3”'
         name: text9
         widget: string
-      - label: 'Text 10: “What £3 a month covers: add a real cos…”'
+      - label: 'Text 10: “Food, litter and everyday essentials f…”'
         name: text10
+        required: false
+        hint: 'Shown beside the amount when the page loads, before the lines in "What each gift pays for" take over. Leave it empty.'
         widget: string
       - label: 'Text 11: “£5”'
         name: text11
         widget: string
-      - label: 'Text 12: “What £5 a month covers: add a real cos…”'
+      - label: 'Text 12: “Food, litter and cleaning supplies to…”'
         name: text12
+        required: false
+        hint: 'Shown beside the amount when the page loads, before the lines in "What each gift pays for" take over. Leave it empty.'
         widget: string
       - label: 'Text 13: “£10”'
         name: text13
         widget: string
-      - label: 'Text 14: “What £10 a month covers: add a real co…”'
+      - label: 'Text 14: “Goes towards veterinary care, medicati…”'
         name: text14
+        required: false
+        hint: 'Shown beside the amount when the page loads, before the lines in "What each gift pays for" take over. Leave it empty.'
         widget: string
       - label: 'Paragraph 3: “Monthly gifts come in set amounts. For…”'
         name: p3
@@ -1433,7 +1420,7 @@ collections:
         name: h2
         widget: text
         hint: A new line starts a new line on the page.
-      - label: 'Paragraph: “Here is what your support makes possib…”'
+      - label: 'Paragraph: “Every donation we receive goes directl…”'
         name: p
         widget: text
       - label: Rows
@@ -1448,6 +1435,7 @@ collections:
           widget: string
         - label: Paragraph 2
           name: p2
+          required: false
           widget: string
         summary: '{{fields.h3}}'
         allow_add: true
@@ -1474,20 +1462,24 @@ collections:
       - label: 'Label: “Account name”'
         name: dt
         widget: string
-      - label: 'Text: “add”'
+      - label: 'Text: “Happy Paws Cat Rescue”'
         name: dd
+        required: false
         widget: string
       - label: 'Label 2: “Sort code”'
         name: dt2
         widget: string
-      - label: 'Text 2: “add”'
+      - label: 'Text 2: “30-99-50”'
         name: dd2
+        required: false
         widget: string
       - label: 'Label 3: “Account number”'
         name: dt3
         widget: string
-      - label: 'Text 3: “add”'
+      - label: 'Text 3: “33546562”'
         name: dd3
+        required: false
+        hint: 'Fill in all three bank details to show the bank transfer box on the Donate page. It stays hidden while the account number is empty.'
         widget: string
       - label: 'Label 4: “Reference”'
         name: dt4
@@ -1521,6 +1513,15 @@ collections:
         widget: text
       - label: 'Link 3: “Get involved”'
         name: link3
+        widget: string
+      - label: 'Subheading 5: “Shop our Vinted”'
+        name: h35
+        widget: string
+      - label: 'Paragraph 6: “Vinted is our main way of raising mone…”'
+        name: p6
+        widget: text
+      - label: 'Link 4: “Visit our Vinted shop”'
+        name: link4
         widget: string
     - label: 'Section 4: Questions about giving'
       name: s4
@@ -1573,7 +1574,7 @@ collections:
         name: h1
         widget: text
         hint: Words in ==double equals signs== show in colour. A new line starts a new line on the page.
-      - label: 'Paragraph: “Your gift of £5 a month means we can k…”'
+      - label: 'Paragraph: “Your gift means we can keep rescuing,…”'
         name: p
         widget: text
         hint: Bold is written as **bold words**.
@@ -1794,6 +1795,7 @@ collections:
         widget: text
       - label: Events
         name: list
+        required: false
         widget: list
         fields:
         - label: Text
@@ -1836,7 +1838,7 @@ collections:
       - label: 'Paragraph: “We love to hear from our wonderful sup…”'
         name: p
         widget: text
-      - label: 'Paragraph 2: “We usually reply within X days.”'
+      - label: 'Paragraph 2: “We usually reply within 24 hours.”'
         name: p2
         widget: string
     - label: The contact form and contact details
@@ -1902,28 +1904,24 @@ collections:
       - label: 'Label 2: “Stockton”'
         name: dt2
         widget: string
-      - label: 'Text: “Area covered”'
+      - label: 'Text: “Where Happy Paws is based.”'
         name: dd
         widget: string
       - label: 'Label 3: “Birmingham”'
         name: dt3
         widget: string
-      - label: 'Text 2: “Area covered”'
+      - label: 'Text 2: “We have foster homes here too.”'
         name: dd2
         widget: string
       - label: 'Label 4: “Banbury”'
         name: dt4
         widget: string
-      - label: 'Text 3: “Area covered”'
+      - label: 'Text 3: “We have foster homes here too.”'
         name: dd3
         widget: string
       - label: 'Label 5: “Follow us”'
         name: dt5
         widget: string
-      - label: 'Text 4: “Facebook add link Instagram add link T…”'
-        name: dd4
-        widget: text
-        hint: A new line starts a new line on the page.
       - label: 'Photo: “A black cat with amber eyes lookin…”'
         name: img
         widget: image
@@ -1977,11 +1975,11 @@ collections:
       widget: object
       collapsed: true
       fields:
-      - label: 'Main heading: “Thank you, First name”'
+      - label: 'Main heading: “Thank you for getting in touch”'
         name: h1
         widget: text
         hint: Words in ==double equals signs== show in colour. A new line starts a new line on the page.
-      - label: 'Paragraph: “We have your message and will reply to…”'
+      - label: 'Paragraph: “We have your message and will usually…”'
         name: p
         widget: string
       - label: 'Paragraph 2: “Here is what happens next.”'
@@ -2198,6 +2196,9 @@ collections:
       - label: 'Link 6: “Other ways to give”'
         name: link6
         widget: string
+      - label: 'Link 15: “Our Vinted shop”'
+        name: link15
+        widget: string
       - label: 'Link 7: “Foster a cat”'
         name: link7
         widget: string
@@ -2248,7 +2249,7 @@ collections:
     - label: 'Button: “Sign up”'
       name: button
       widget: string
-    - label: 'Paragraph 2: “Short privacy note: how we''ll use your…”'
+    - label: 'Paragraph 2: “We only use your email address to send…”'
       name: p2
       widget: string
   - name: giving
@@ -2262,19 +2263,19 @@ collections:
       fields:
       - label: 'Monthly gift of £3: what it pays for'
         name: '3'
+        required: false
         widget: string
-        hint: Shown beside the amount. Words in [square brackets] show in italics as a reminder to replace them; leave the
-          brackets off once it is real.
+        hint: 'Shown beside the amount. Leave it empty to show nothing.'
       - label: 'Monthly gift of £5: what it pays for'
         name: '5'
+        required: false
         widget: string
-        hint: Shown beside the amount. Words in [square brackets] show in italics as a reminder to replace them; leave the
-          brackets off once it is real.
+        hint: 'Shown beside the amount. Leave it empty to show nothing.'
       - label: 'Monthly gift of £10: what it pays for'
         name: '10'
+        required: false
         widget: string
-        hint: Shown beside the amount. Words in [square brackets] show in italics as a reminder to replace them; leave the
-          brackets off once it is real.
+        hint: 'Shown beside the amount. Leave it empty to show nothing.'
     - label: One-off gifts
       name: oneoff
       widget: object
@@ -2282,24 +2283,23 @@ collections:
       fields:
       - label: 'One-off gift of £10: what it pays for'
         name: '10'
+        required: false
         widget: string
-        hint: Shown beside the amount. Words in [square brackets] show in italics as a reminder to replace them; leave the
-          brackets off once it is real.
+        hint: 'Shown beside the amount. Leave it empty to show nothing.'
       - label: 'One-off gift of £25: what it pays for'
         name: '25'
+        required: false
         widget: string
-        hint: Shown beside the amount. Words in [square brackets] show in italics as a reminder to replace them; leave the
-          brackets off once it is real.
+        hint: 'Shown beside the amount. Leave it empty to show nothing.'
       - label: 'One-off gift of £50: what it pays for'
         name: '50'
+        required: false
         widget: string
-        hint: Shown beside the amount. Words in [square brackets] show in italics as a reminder to replace them; leave the
-          brackets off once it is real.
+        hint: 'Shown beside the amount. Leave it empty to show nothing.'
       - label: 'One-off gift of £200: what it pays for'
         name: '200'
         widget: string
-        hint: Shown beside the amount. Words in [square brackets] show in italics as a reminder to replace them; leave the
-          brackets off once it is real.
+        hint: 'Shown beside the amount. Leave it empty to show nothing.'
     - label: 'Homepage box: line for a one-off £200'
       name: home_average
       widget: string
@@ -2353,7 +2353,7 @@ collections:
       - label: 'Label 5: “Health”'
         name: dt6
         widget: string
-      - label: 'Label 6: “Adoption donation”'
+      - label: 'Label 6: “Adoption fee”'
         name: dt7
         widget: string
       - label: 'Button: “Apply to adopt {name}”'
@@ -2396,7 +2396,7 @@ collections:
       - label: 'Text: “We reply and answer your questions.”'
         name: text
         widget: string
-      - label: 'Text 2: “We chat, and check your home. Add what…”'
+      - label: 'Text 2: “We chat, and check your home.”'
         name: text2
         widget: string
       - label: 'Text 3: “{name} comes home.”'
@@ -2468,7 +2468,7 @@ collections:
       - label: 'Paragraph: “How Happy Paws Cat Rescue collects and…”'
         name: p
         widget: string
-      - label: 'Paragraph 2: “Last updated: date”'
+      - label: 'Paragraph 2: “Last updated: 11 November 2026”'
         name: p2
         widget: string
     - label: Pink "draft" notice at the top
@@ -2533,7 +2533,7 @@ collections:
       - label: 'Paragraph: “How easy this website is to use, and w…”'
         name: p
         widget: string
-      - label: 'Paragraph 2: “Last updated: date”'
+      - label: 'Paragraph 2: “Last updated: 11 November 2026”'
         name: p2
         widget: string
     - label: Pink "draft" notice at the top

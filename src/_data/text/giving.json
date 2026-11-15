@@ -1,13 +1,13 @@
 {
   "monthly": {
-    "3": "[What £3 a month covers: add a real cost from Happy Paws]",
-    "5": "[What £5 a month covers: add a real cost from Happy Paws]",
-    "10": "[What £10 a month covers: add a real cost from Happy Paws]"
+    "3": "Food, litter and everyday essentials for the cats.",
+    "5": "Food, litter and cleaning supplies to keep pens and foster homes stocked.",
+    "10": "Goes towards veterinary care, medication and essential supplies for cats in our care."
   },
   "oneoff": {
-    "10": "[What £10 covers: add a real cost from Happy Paws]",
-    "25": "[What £25 covers: add a real cost from Happy Paws]",
-    "50": "[What £50 covers: add a real cost from Happy Paws]",
+    "10": "A contribution towards food, litter or cleaning products.",
+    "25": "Helping cover essential supplies and routine veterinary treatment.",
+    "50": "",
     "200": "About the average cost of rehoming one cat."
   },
   "home_average": "That is about the average cost of rehoming one cat.",
