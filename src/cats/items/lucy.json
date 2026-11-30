@@ -1,10 +1,19 @@
 {
-  "name": "Lucy",
-  "age_band": "",
-  "age_text": "",
-  "sex": "",
+  "photos": [
+    {
+      "focus": "middle",
+      "image": "/images/cat-photos/929778439_4595677470689502_820543009924832108_n.jpg"
+    }
+  ],
+  "sex": "Female",
+  "good_with": "Millie is great with other cats, young children. Not dog tested.",
   "reserved": false,
-  "story": "",
-  "listed": "2026-09-28",
-  "photos": []
+  "name": "Millie",
+  "colour": "Black & White",
+  "age_text": "7 months",
+  "donation": "100",
+  "story": "Millie came into our care from a breeding environment where a breeder had been breeding British Shorthair cats. Unfortunately, mum had accidentally been mated with a moggie, resulting in Millie and her four siblings being British Shorthair crosses rather than fully pedigree kittens. Because they weren't pedigree, the breeder was planning to get rid of them, so we stepped in to give them the chance of a better future.\n\nNow Millie is safe with us, and we couldn't be happier to have her. She's a lovely girl with a wonderfully affectionate nature and so much love to give. We believe every cat deserves to be cherished, regardless of their pedigree, and Millie deserves nothing less than a loving home where she'll be adored for the rest of her life.",
+  "age_band": "Kitten",
+  "health": " Microchipped - Fully vaccinated - Spayed - Flea treated - Worm treated -  Insured",
+  "listed": "2026-09-29"
 }
