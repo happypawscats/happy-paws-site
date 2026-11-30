@@ -10,8 +10,10 @@
   if (button && panel) {
     var iconOpen = button.querySelector('[data-icon="open"]');
     var iconClose = button.querySelector('[data-icon="close"]');
+    var mobileHelp = panel.querySelector('.menu-help');
     var setMenu = function (open) {
       panel.hidden = !open;
+      if (!open && mobileHelp) mobileHelp.open = false;
       button.setAttribute('aria-expanded', open ? 'true' : 'false');
       button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       if (iconOpen) iconOpen.style.display = open ? 'none' : 'flex';
@@ -20,7 +22,14 @@
     button.addEventListener('click', function () { setMenu(panel.hidden); });
     panel.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !panel.hidden) { setMenu(false); button.focus(); }
+      if (e.key !== 'Escape' || panel.hidden) return;
+      if (mobileHelp && mobileHelp.open && mobileHelp.contains(document.activeElement)) {
+        mobileHelp.open = false;
+        mobileHelp.querySelector('summary').focus();
+        return;
+      }
+      setMenu(false);
+      button.focus();
     });
     // If the window is widened past the phone layout, put the menu away.
     if (window.matchMedia) {
@@ -28,6 +37,38 @@
       var onChange = function () { if (wide.matches) setMenu(false); };
       if (wide.addEventListener) wide.addEventListener('change', onChange);
     }
+  }
+
+  var helpDropdown = document.querySelector('[data-help-dropdown]');
+  if (helpDropdown) {
+    var helpToggle = helpDropdown.querySelector('button');
+    var helpLinks = document.getElementById(helpToggle.getAttribute('aria-controls'));
+    var setHelpDropdown = function (open) {
+      helpLinks.hidden = !open;
+      helpToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    helpToggle.hidden = false;
+    helpToggle.addEventListener('click', function () { setHelpDropdown(helpLinks.hidden); });
+    helpDropdown.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'mouse') setHelpDropdown(true);
+    });
+    helpDropdown.addEventListener('pointerleave', function () {
+      if (!helpDropdown.contains(document.activeElement)) setHelpDropdown(false);
+    });
+    helpDropdown.addEventListener('focusout', function (e) {
+      if (!helpDropdown.contains(e.relatedTarget)) setHelpDropdown(false);
+    });
+    document.addEventListener('pointerdown', function (e) {
+      if (!helpDropdown.contains(e.target)) setHelpDropdown(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || helpLinks.hidden) return;
+      if (helpLinks.contains(document.activeElement)) helpToggle.focus();
+      setHelpDropdown(false);
+    });
+    helpLinks.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setHelpDropdown(false);
+    });
   }
 
   // ---- Links that are still waiting for a real address ---------------------

@@ -1,38 +1,130 @@
 {
   "meta": {
     "title": "Ways to help",
-    "description": "Other ways to help Happy Paws Cat Rescue: foster a cat, fundraise, give from our wish list or volunteer."
+    "description": "Discover eight ways to support Happy Paws Cat Rescue, from fostering and fundraising to sharing an appeal or making a donation."
   },
-  "s1": {
-    "h1": "Ways to \n==help==",
-    "p": "Adoption isn’t the only way you can support our rescue.",
-    "p2": "If you would like to help us but are not in a position to adopt, here are some alternatives.",
-    "btn": "Donate",
-    "btn2": "Foster a cat",
-    "img": "/images/cat-tuxedo.jpg",
-    "alt": "A black-and-white tuxedo cat sitting on a wooden floor, looking up"
+  "hero": {
+    "heading": "Help Us Make",
+    "accent": "a Difference",
+    "description": "At Happy Paws Cat Rescue, we're committed to giving vulnerable cats the care, safety and second chances they deserve. But we can't do it without you. Discover the many ways you can support our rescue and help change lives.",
+    "image": "/images/ways-to-help/zeena.webp",
+    "alt": "Zeena, a black rescue cat, looking up from a cream blanket",
+    "caption": "Zeena · From the Happy Paws album"
   },
-  "s2": {
-    "h2": "Five ways \nto give",
-    "h3": "Donate",
-    "p": "It costs, on average, £200 to rehome a cat. Donations help us to keep helping the cats that need us. Give once, or every month.",
-    "btn": "Donate",
-    "h32": "Foster",
-    "p2": "Fostering is the vital stepping stone in our work. It gives our cats the chance to feel safe during what can be a very stressful time for them.",
-    "link": "About fostering",
-    "h33": "Fundraise",
-    "p3": "As a registered charity we rely on fundraising and donations. If you fancy holding a fundraising event for us, we would be overjoyed. A cake sale, car boot sale, quiz night or coffee morning would all be wonderful.",
-    "link2": "Talk to us",
-    "h34": "Wish list",
-    "p4": "We are always in need of supplies, so we have set up a Wish List on Amazon. It is an easy way for our supporters to donate the products we really need.",
-    "link3": "Open our Wish List",
-    "h35": "Shop our Vinted",
-    "p5": "Vinted is our main way of raising money. Everything we sell there helps pay for the cats’ care.",
-    "link4": "Visit our Vinted shop"
+  "opportunities": [
+    {
+      "heading": "Make a Donation",
+      "description": "Help us pay for veterinary care, food, medication and everything our cats need.",
+      "action": "Donate Now",
+      "destination": "/donate/",
+      "image": "/images/ways-to-help/donation.webp",
+      "alt": "A white cat stretched out on a blanket",
+      "position": "50% 49%"
+    },
+    {
+      "heading": "Become a Fosterer",
+      "description": "Open your home to a cat who needs somewhere safe to stay while waiting for their forever home.",
+      "action": "Become a Fosterer",
+      "destination": "/foster/",
+      "image": "/images/ways-to-help/fostering.webp",
+      "alt": "A black kitten nestling into a blanket",
+      "position": "50% 52%"
+    },
+    {
+      "heading": "Fundraise for Us",
+      "description": "From bake sales and raffles to sponsored challenges and community events, every fundraising effort makes a difference.",
+      "action": "Start Fundraising",
+      "destination": "/contact/",
+      "image": "/images/ways-to-help/fundraising.webp",
+      "alt": "A curious white cat peeking out behind raffle prizes",
+      "position": "50% 24%"
+    },
+    {
+      "heading": "Our Amazon Wish List",
+      "description": "Send our cats something they need. From food and litter to bedding and essential supplies, every gift helps.",
+      "action": "View Our Wish List",
+      "destination": "wishlist",
+      "image": "/images/ways-to-help/wish-list.webp",
+      "alt": "Two kittens curled up together on white bedding",
+      "position": "50% 18%"
+    },
+    {
+      "heading": "Shop Our Vinted",
+      "description": "Find a bargain and help raise money for the cats in our care. Everything sold helps support our rescue.",
+      "action": "Shop Vinted",
+      "destination": "vinted",
+      "image": "/images/ways-to-help/vinted.webp",
+      "alt": "A black-and-white cat asleep in a fluffy bed",
+      "position": "50% 53%"
+    },
+    {
+      "heading": "Spread the Word",
+      "description": "Sharing our appeals, adoption posts and fundraising campaigns helps us reach more people who can make a difference.",
+      "action": "Follow Us",
+      "destination": "facebook",
+      "image": "/images/ways-to-help/orion-and-apollo.webp",
+      "alt": "Orion and Apollo snuggled together in a hammock",
+      "position": "50% 41%"
+    },
+    {
+      "heading": "Business Partnerships",
+      "description": "Are you a local business or company? Work with Happy Paws to support vulnerable cats through sponsorship, donations or fundraising partnerships.",
+      "action": "Partner With Us",
+      "destination": "/contact/",
+      "image": "/images/ways-to-help/freddie.webp",
+      "alt": "Freddie, a cream and white cat, perched by a window",
+      "position": "50% 34%"
+    },
+    {
+      "heading": "Give in Memory",
+      "description": "Remember a much-loved pet by helping other cats receive the love, care and second chance they deserve.",
+      "action": "Find Out More",
+      "destination": "/contact/",
+      "image": "/images/ways-to-help/castor.webp",
+      "alt": "Castor, a tabby kitten, sitting attentively on a blanket",
+      "position": "50% 34%"
+    }
+  ],
+  "impact": {
+    "heading": "Every Cat Has a Story. Every Supporter Helps Write It.",
+    "amount": "£200",
+    "description": "It costs us an average of {amount} to rehome one cat. From food and litter to veterinary treatment and preparation for their new home, every cat needs time, care and resources. If a cat needs additional medical treatment, costs can be considerably higher.",
+    "image": "/images/ways-to-help/extra-care.webp",
+    "alt": "A white and tabby rescue cat who needed extra care"
   },
-  "s3": {
-    "h2": "==£200 is ==what it costs us, on average, to rehome one cat",
-    "p": "If a cat needs medical attention, it can cost considerably more. Whatever you can give goes straight to the cats in our care.",
-    "btn": "Donate now"
+  "stories": [
+    {
+      "name": "Megan’s kittens",
+      "image": "/images/ways-to-help/megans-kittens.webp",
+      "alt": "Megan’s two kittens, a tabby and a black-and-white kitten, lying together on a duvet",
+      "position": "50% 62%",
+      "story": "Megan adopted two kittens through Happy Paws.",
+      "care": "The team made sure the kittens were doing well and answered Megan’s questions throughout the adoption.",
+      "outcome": "Megan describes her new companions as two very loving kittens."
+    },
+    {
+      "name": "Milo",
+      "image": "/images/ways-to-help/milo.webp",
+      "alt": "Milo, a black-and-white cat, asleep on patterned bedding",
+      "position": "50% 49%",
+      "story": "Petra was looking for a companion for her cat when Milo caught her eye.",
+      "care": "Because Petra lived farther away, Katrina arranged a chat so she could get to know Milo before adopting.",
+      "outcome": "Milo went home with Petra, who shared this photo of him resting on his new bed."
+    },
+    {
+      "name": "Corinna’s kittens",
+      "image": "/images/ways-to-help/corinnas-kittens.webp",
+      "alt": "Corinna’s grey-and-white kitten and black kitten curled up together",
+      "position": "50% 45%",
+      "story": "Two Happy Paws kittens found a home with Corinna.",
+      "care": "Corinna praised the care the cats received and the help Katrina and Vicki provided from the start.",
+      "outcome": "The two kittens went home together, where Corinna shared this photo of them."
+    }
+  ],
+  "closing": {
+    "heading": "Help Us Be There for the Next Cat Who Needs Us.",
+    "description": "Every donation, every shared post, every foster home and every act of kindness helps us continue our work. Together, we can give more cats the second chance they deserve.",
+    "image": "/images/ways-to-help/tabby.webp",
+    "alt": "A tabby cat looking up with wide green eyes"
   }
 }
