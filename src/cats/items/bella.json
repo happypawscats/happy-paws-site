@@ -1,10 +1,15 @@
 {
   "name": "Bella",
-  "age_band": "",
-  "age_text": "",
-  "sex": "",
+  "age_band": "Adult",
+  "age_text": "fgh",
+  "sex": "Female",
   "reserved": false,
-  "story": "",
+  "story": "gfhghf",
   "listed": "2026-09-28",
-  "photos": []
+  "photos": [
+    {
+      "focus": "middle",
+      "image": "/images/cat-photos/796788092_1060108046799191_3332172455898902364_n.jpg"
+    }
+  ]
 }
