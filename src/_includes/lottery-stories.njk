@@ -1,0 +1,33 @@
+{% if lottery.preview or lottery.hasRescueStories %}
+{% set samples = [
+  { image: '/images/lottery-story-cat-tuxedo.webp', width: 387, height: 580 },
+  { image: '/images/lottery-story-cat-calico.webp', width: 580, height: 387 },
+  { image: '/images/lottery-story-kitten-ginger-white.webp', width: 387, height: 580 }
+] %}
+<section id="rescue-stories" class="lot-stories lot-section" aria-labelledby="stories-heading">
+  <div class="wrap">
+    <header class="lot-section-head">
+      <p class="lot-kicker">Meet the cats</p>
+      <h2 id="stories-heading">The Lives Behind Every Ticket</h2>
+      <p>Behind every second chance are volunteers, foster homes and supporters who give cats the time and care they need.</p>
+    </header>
+    <div class="lot-stories-grid">
+      {% for story in lottery.rescueStories %}
+      {% if story or lottery.preview %}
+      {% set image = story or samples[loop.index0] %}
+      <article class="lot-story-card">
+        <figure class="lot-story-photo">
+          <img src="{{ image.image | escape }}" alt="{{ (image.alt or '') | escape }}" width="{{ image.width }}" height="{{ image.height }}" loading="lazy" decoding="async">
+          {% if not story %}<figcaption>Illustrative photo</figcaption>{% endif %}
+        </figure>
+        <div class="lot-story-copy">
+          {% if story %}<h3>{{ story.name | escape }}</h3><p>{{ story.story | escape }}</p>
+          {% else %}<p class="lot-kicker">Story placeholder {{ loop.index }}</p><h3>Cat’s name to be added</h3><p>A rescue story will be added here once Happy Paws supplies the cat’s details and photograph.</p>{% endif %}
+        </div>
+      </article>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

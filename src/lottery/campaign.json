@@ -1,0 +1,40 @@
+{
+  "publish": false,
+  "entryEnabled": false,
+  "photos": {
+    "hero": {
+      "image": "/images/lottery-hero-960.webp",
+      "alt": "A black-and-white cat with green eyes looking up at the camera",
+      "width": 960,
+      "height": 960,
+      "smallImage": "/images/lottery-hero-560.webp",
+      "smallWidth": 560
+    },
+    "final": null
+  },
+  "ticketPricePence": null,
+  "drawDate": "",
+  "opensAt": "",
+  "closesAt": "",
+  "maxTicketsPerOrder": null,
+  "maxTicketsPerPerson": null,
+  "rescueStories": [null, null, null],
+  "testimonials": [],
+  "rescueStats": [],
+  "notification": {
+    "enabled": false,
+    "privacyUrl": ""
+  },
+  "prizes": [],
+  "winners": [],
+  "entryOptions": [],
+  "terms": {
+    "url": "",
+    "eligibility": "",
+    "ageRestriction": "",
+    "drawProcedure": "",
+    "winnerContact": "",
+    "refundArrangements": "",
+    "registration": ""
+  }
+}
