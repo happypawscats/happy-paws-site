@@ -1,0 +1,176 @@
+.lottery{--lot-navy:#1f3158;--lot-ink:#283956;--lot-pink:#cc1264;--lot-blush:#fcf0f4;--lot-line:#dce3ed;--lot-blue:#f1f5fa;color:var(--lot-ink)}
+.lottery,.lottery section[id]{scroll-margin-top:112px}
+.lottery p{line-height:1.65}
+.lottery h1,.lottery h2,.lottery h3{color:var(--lot-navy)}
+.lottery h2{font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.06;letter-spacing:-.045em;font-weight:700}
+.lottery h3{font-size:1.17rem;line-height:1.28;font-weight:700;letter-spacing:-.018em}
+.lottery .btn{border-radius:10px;font-weight:700;transition:background-color .18s,transform .18s}
+.lottery .btn:not([aria-disabled="true"]):hover{transform:translateY(-2px)}
+.lottery .on-dark{color:#eef3fb}
+.lottery .on-dark :is(h1,h2){color:#fff}
+.lottery .on-dark .lot-kicker{color:#f5cdd6}
+.lottery .on-dark .btn-donate{background:#f5cdd6;color:var(--lot-navy)}
+.lottery .on-dark .btn-donate:hover{background:#fff}
+.lottery [hidden]{display:none!important}
+.lot-section{padding-block:clamp(3rem,7vw,6rem)}
+.lot-section-head{margin:0 0 30px}
+.lot-section-head > p:not(.lot-kicker){max-width:63ch;margin:16px 0 0}
+.lottery .lot-kicker{display:flex;gap:9px;align-items:center;margin:0 0 12px;color:#a60e50;font-size:.76rem;font-weight:700;letter-spacing:.12em;line-height:1.4;text-transform:uppercase}
+.lot-kicker svg,.lot-icon svg{flex:none}
+.lot-hero{background:radial-gradient(ellipse at 5% 100%,#304772 0,transparent 57%),var(--lot-navy)}
+.lot-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5vw,4.75rem);padding-block:clamp(2.5rem,5.2vw,4.75rem)}
+.lot-hero h1{font-size:clamp(2.35rem,5.1vw,4.55rem);line-height:1.02;letter-spacing:-.055em;font-weight:700}
+.lot-hero h1 span{display:block;text-wrap:balance}
+.lot-hero h1 .lot-hero-accent{color:#f5cdd6}
+.lot-hero .lot-kicker{margin-bottom:19px}
+.lot-intro{max-width:43ch;margin:22px 0 24px;font-size:clamp(1rem,1.65vw,1.16rem)}
+.lot-hero-action{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px}
+.lot-hero-status{display:inline-flex;align-items:center;min-height:44px;font-size:.8rem;color:#f5d9e4;font-weight:700;text-underline-offset:4px}
+.lot-hero-photo{position:relative;isolation:isolate;margin:0;overflow:hidden;border-radius:22px;min-width:0;aspect-ratio:1.06;background:#604942}
+.lot-hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.lot-hero-photo figcaption{display:flex;align-items:center;gap:9px;position:absolute;bottom:14px;left:14px;max-width:calc(100% - 28px);background:#fff8fa;color:var(--lot-navy);border-radius:10px;padding:9px 12px;font-size:.78rem;font-weight:700}
+.lot-hero-photo figcaption svg{flex:none;color:#a60e50}
+.lot-jump{border-bottom:1px solid var(--lot-line);background:#fff}
+.lot-jump .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(.85rem,3.4vw,2.7rem);padding-block:7px}
+.lot-jump a{min-height:44px;display:inline-flex;align-items:center;font-size:.83rem;font-weight:700;text-decoration:none;color:var(--lot-navy)}
+.lot-jump a:hover,.lot-faq-list a:hover{color:#a60e50;text-decoration:underline;text-underline-offset:4px}
+.lot-steps,.lot-impact-grid,.lot-winners{list-style:none;margin:0;padding:0}
+.lot-steps,.lot-impact-grid,.lot-stories-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lot-prize-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,30px)}
+.lot-prize:only-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+.lot-step,.lot-impact-grid li,.lot-prize,.lot-empty,.lot-winners li{border:1px solid var(--lot-line);border-radius:16px;background:#fff}
+.lot-step,.lot-impact-grid li{padding:clamp(1rem,2.7vw,1.6rem)}
+.lot-step-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:19px}
+.lot-icon{width:48px;height:48px;border-radius:13px;display:inline-grid;place-items:center;flex:none;background:#fae6ef;color:#a60e50}
+.lot-step-number{color:#536581;font-size:.83rem;font-weight:700;letter-spacing:.1em}
+.lottery :is(.lot-step,.lot-impact-grid,.lot-empty,.lot-prize,.lot-winners) p{margin:8px 0 0;font-size:.94rem}
+.lot-entry{background:var(--lot-blush)}
+.lot-entry-grid,.lot-terms-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,6vw,5.25rem)}
+.lot-entry .lot-section-head,.lot-terms .lot-section-head{margin:0}
+.lot-draw-meta,.lot-rules{margin:22px 0 8px}
+.lot-draw-meta div,.lot-rules div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px;border-top:1px solid #e5cfda;padding-block:12px}
+.lottery dt{color:var(--lot-navy);font-size:.88rem;font-weight:700}
+.lottery dd{margin:0;font-size:.88rem;line-height:1.5;overflow-wrap:anywhere}
+.lot-entry-card{background:white;border:1px solid #ead6e0;border-top:4px solid var(--lot-pink);border-radius:22px;padding:clamp(1.15rem,3vw,2rem);box-shadow:0 14px 35px #592d5010}
+.lot-entry-card-head,.lot-total,.lot-quantity{display:flex;align-items:center;gap:12px}
+.lot-entry-card-head .lot-pill{margin-left:auto}
+.lot-pill{background:var(--lot-blush);color:#8d174f;font-size:.72rem;font-weight:700;border-radius:50px;padding:7px 10px;text-align:center}
+.lot-quantity{margin:20px 0;justify-content:space-between;font-weight:700}
+.lot-quantity small{display:block;font-size:.75rem;font-weight:400;margin-top:4px}
+.lot-stepper{display:flex;align-items:center;gap:3px;background:var(--lot-blue);border-radius:10px}
+.lot-stepper button{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--lot-navy);cursor:pointer;font:700 1.35rem Montserrat,system-ui,sans-serif}
+.lot-stepper button:hover:not(:disabled){background:#dce6f3}
+.lot-stepper button:disabled{color:#646e80;cursor:not-allowed}
+.lot-stepper output{min-width:3ch;text-align:center;overflow-wrap:anywhere}
+.lot-options{border:0;min-width:0;margin:20px 0;padding:0}
+.lot-options legend{margin-bottom:9px;font-weight:700;font-size:.87rem}
+.lot-option-grid{display:flex;flex-wrap:wrap;gap:8px}
+.lot-option-grid label{display:grid;grid-template-columns:auto 1fr;align-content:center;gap:4px 7px;min-height:56px;padding:7px 12px;border:1px solid var(--lot-line);border-radius:10px;cursor:pointer;font-size:.85rem;font-weight:700}
+.lot-option-grid label small{grid-column:2;color:#465b78;font-weight:500}
+.lot-option-grid label:has(input:checked){background:var(--lot-blush);border-color:#a60e50}
+.lot-option-grid input{accent-color:#a60e50}
+.lot-total{justify-content:space-between;border-top:1px dashed #ccd6e3;margin-top:18px;padding:16px 0;text-wrap:balance}
+.lot-total b,.lot-total strong{color:var(--lot-navy)}
+.lot-total small{display:block;margin-top:5px;font-size:.77rem}
+.lot-total strong{text-align:right;font-size:clamp(.95rem,2.5vw,1.3rem)}
+.lot-checkout[aria-disabled="true"]{background:#e9edf4;color:#475875;cursor:not-allowed}
+.lottery .lot-entry-note{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.77rem;text-align:center;margin:10px 0 0}
+.lot-entry-note svg{flex:none}
+.lot-empty,.lot-winners li{display:flex;align-items:flex-start;gap:15px;padding:clamp(1rem,2.4vw,1.5rem);background:var(--lot-blue)}
+.lot-prize{overflow:hidden}
+.lot-prize img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.lot-prize > div{padding:clamp(1.1rem,3.5vw,2.15rem)}
+.lot-prize h3,.lot-prize-empty h3{font-size:clamp(1.1rem,2.3vw,1.55rem)}
+.lot-prize .lot-prize-value{display:table;padding:6px 10px;margin-top:14px;border-radius:7px;background:var(--lot-blush);font-weight:700;color:#a60e50}
+.lot-prize-empty{align-items:center;gap:clamp(1rem,4vw,2.5rem);padding:clamp(1.1rem,4vw,2.5rem);background:linear-gradient(110deg,#f9e8f0,var(--lot-blue))}
+.lot-prize-art{display:grid;place-items:center;flex:none;width:clamp(4rem,10vw,7.5rem);aspect-ratio:1;border-radius:16px;background:#fff;color:#a60e50}
+.lot-prize-art svg{width:55%;height:auto}
+.lot-stories{background:var(--lot-blue)}
+.lot-stories-grid{gap:clamp(12px,2.5vw,24px)}
+.lot-story-card{overflow:hidden;background:#fff;border:1px solid var(--lot-line);border-radius:18px}
+.lot-story-photo{position:relative;margin:0;aspect-ratio:4/3;background:#e4dce1}
+.lot-story-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.lot-story-photo figcaption{position:absolute;left:12px;bottom:12px;padding:5px 8px;background:#fff;border-radius:6px;color:var(--lot-navy);font-size:.7rem;font-weight:700}
+.lot-story-copy{padding:clamp(1rem,2.5vw,1.55rem)}
+.lot-story-copy p:not(.lot-kicker){margin:8px 0 0;font-size:.9rem}
+.lot-story-copy .lot-kicker{margin-bottom:7px;font-size:.68rem}
+.lot-launch{padding-bottom:0}
+.lot-launch-grid,.lot-community-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.25rem,5vw,4.5rem);align-items:center}
+.lot-launch-grid{background:radial-gradient(ellipse at 0 100%,#314970,var(--lot-navy) 65%);border-radius:24px;padding:clamp(1.3rem,4.8vw,3.7rem)}
+.lot-launch .lot-section-head,.lot-community .lot-section-head{margin:0}
+.lot-launch-card{border-radius:16px;background:#fff;color:var(--lot-ink);padding:clamp(1.15rem,3vw,2rem)}
+.lot-launch-card p,.lot-community-panel p{font-size:.9rem;margin:8px 0 0}
+.lot-launch-card .btn,.lot-community .btn{margin-top:16px;font-size:.9rem}
+.lot-launch-card :is(a,button,input):focus-visible{outline-color:var(--lot-navy)}
+.lot-launch-card form{display:grid;gap:8px;margin-top:16px}
+.lot-launch-card label{font-size:.85rem;font-weight:700}
+.lot-launch-card input[type="email"]{width:100%;min-height:46px;border:1px solid #64758e;border-radius:8px;padding:8px 12px;font:inherit;color:var(--lot-navy)}
+.lot-launch-card .lot-consent{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:500}
+.lot-consent input{flex:none;accent-color:#a60e50}
+.lot-launch-card .lot-privacy{margin:0;font-size:.78rem}
+.lot-launch-card button{justify-self:start}
+.lot-launch-card button:disabled{opacity:.7;cursor:wait}
+.lot-launch-card .lot-notify-status:empty{margin:0}
+.lot-community{background:var(--lot-blush)}
+.lot-community-panel{display:grid;gap:16px}
+.lot-community-panel > div{min-width:0;border-radius:16px;border:1px solid #ead6e0;padding:clamp(1rem,2.6vw,1.65rem);background:#fff}
+.lot-testimonial{margin:10px 0 0;padding-left:12px;border-left:3px solid #e6a2bc;overflow-wrap:anywhere}
+.lot-testimonial blockquote{margin:0}
+.lot-testimonial figcaption{margin:6px 0 0;color:var(--lot-navy);font-size:.78rem;font-weight:700}
+.lot-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:14px;margin:12px 0 0}
+.lot-stats strong{display:block;color:#a60e50;font-size:1.35rem}
+.lot-stats small{display:block;font-size:.75rem}
+.lot-impact{background:var(--lot-blue)}
+.lot-impact-grid .lot-icon{margin-bottom:15px}
+.lot-impact-grid li.lot-charity{background:var(--lot-navy);color:#eef3fb;border-color:var(--lot-navy)}
+.lot-charity h3{color:white}
+.lot-charity img{display:block;width:72px;height:auto;background:#fff;border-radius:7px;padding:3px;margin-bottom:13px}
+.lot-information{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+.lot-winners{display:grid;gap:10px}
+.lot-faq-list{border-top:1px solid var(--lot-line)}
+.lot-faq-list .faq{border-color:var(--lot-line)}
+.lot-faq-list summary{color:var(--lot-navy);font-size:1rem;min-height:58px;font-weight:700}
+.lot-faq-list .faq-a{font-size:.94rem;padding-right:28px}
+.lot-faq-list .chev svg{display:block}
+.lot-terms{background:var(--lot-blush)}
+.lot-terms-card{align-items:start;background:#fff;border:1px solid #ead6e0;border-radius:22px;padding:clamp(1.25rem,4vw,3rem)}
+.lot-rules{margin:0}
+.lot-rules div{border-color:var(--lot-line)}
+.lot-rules div:last-child{border-bottom:1px solid var(--lot-line)}
+.lot-final{background:var(--lot-navy);padding-block:clamp(2.75rem,6vw,5rem)}
+.lot-final-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,6vw,4.5rem);align-items:center}
+.lot-final-copy > p:not(.lot-kicker){max-width:43ch;margin:16px 0 24px}
+.lot-final img{display:block;width:100%;height:auto;aspect-ratio:1.48;object-fit:cover;border-radius:20px;background:#52403d}
+.lot-give{display:table;font-size:.83rem;line-height:1.4;text-underline-offset:4px;padding:13px 0}
+@media (prefers-reduced-motion:no-preference){
+  .lot-hero-copy{animation:lot-arrive .42s ease-out both}
+  .lottery :is(.lot-story-card,.lot-prize){transition:transform .2s ease,box-shadow .2s ease}
+  @keyframes lot-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .lottery :is(.lot-story-card,.lot-prize):hover{transform:translateY(-3px);box-shadow:0 12px 28px #1f315818}
+}
+@media (prefers-reduced-motion:reduce){
+  .lottery :is(.btn,.chev){transition:none}
+  .lottery .btn:not([aria-disabled="true"]):hover{transform:none}
+}
+@media (max-width:900px){
+  .lot-impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .lottery,.lottery section[id]{scroll-margin-top:86px}
+  .lot-hero-grid,.lot-entry-grid,.lot-information,.lot-terms-card,.lot-final-grid,.lot-launch-grid,.lot-community-grid,.lot-prize:only-child{grid-template-columns:minmax(0,1fr)}
+  .lot-hero-photo{aspect-ratio:1.1}
+  .lot-steps{grid-template-columns:minmax(0,1fr);gap:10px}
+  .lot-step{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:start}
+  .lot-step-top{grid-row:span 2;flex-direction:column;margin:0;gap:5px}
+  .lottery .lot-step p{margin-top:4px}
+}
+@media (max-width:490px){
+  .lottery h3{font-size:1.05rem}
+  .lot-jump .wrap{gap:0 14px}
+  .lot-jump a{font-size:.77rem}
+  .lot-impact-grid,.lot-prize-grid,.lot-stories-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .lot-impact-grid .lot-icon{margin-bottom:10px}
+  .lot-rules div{grid-template-columns:minmax(0,1fr);gap:4px}
+}

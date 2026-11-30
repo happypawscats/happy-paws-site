@@ -1,0 +1,31 @@
+{% from "lottery-icon.njk" import icon %}
+<section id="launch-updates" class="lot-launch lot-section" aria-labelledby="launch-heading">
+  <div class="wrap">
+    <div class="lot-launch-grid on-dark">
+      <header class="lot-section-head">
+        <p class="lot-kicker">{{ icon('mail', 20) }} Lottery updates</p>
+        <h2 id="launch-heading">{{ 'Our first lottery is coming soon' if lottery.firstDrawAhead else 'Lottery entries are closed' }}</h2>
+        <p>{{ 'We’re getting the first draw ready. There’s nothing to pay or enter yet.' if lottery.firstDrawAhead else 'Thank you for supporting the cats. Keep an eye on this page for confirmed draw updates.' }}</p>
+      </header>
+      <div class="lot-launch-card">
+        {% if lottery.notificationEnabled %}
+        <h3>Get a launch email</h3>
+        <form name="lottery-launch" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-lottery-notification>
+          <input type="hidden" name="form-name" value="lottery-launch">
+          <p hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <label for="lottery-email">Email address</label>
+          <input id="lottery-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <label class="lot-consent"><input type="checkbox" name="consent" value="lottery-launch-email" required> <span>Email me when the Happy Paws lottery opens.</span></label>
+          <p class="lot-privacy">This is for the launch notification only. Read our <a href="{{ lottery.notificationPrivacyUrl | escape }}">lottery privacy notice</a>.</p>
+          <button class="btn btn-primary" type="submit">Notify me {{ icon('arrow', 18) }}</button>
+          <p class="lot-notify-status" role="status" data-notify-status></p>
+        </form>
+        {% else %}
+        <h3>{{ 'Get a launch email' if lottery.firstDrawAhead else 'Follow the rescue' }}</h3>
+        <p>{{ 'Email sign-up isn’t open yet. In the meantime, check Facebook for lottery and rescue updates.' if lottery.firstDrawAhead else 'Find news from the rescue and see how the cats are doing.' }}</p>
+        {% if site.social.facebook %}<a class="btn btn-primary" href="{{ site.social.facebook | escape }}">Follow on Facebook {{ icon('arrow', 18) }}</a>{% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

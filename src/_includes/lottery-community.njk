@@ -1,0 +1,29 @@
+{% from "lottery-icon.njk" import icon %}
+<section id="community" class="lot-community lot-section" aria-labelledby="community-heading">
+  <div class="wrap lot-community-grid">
+    <header class="lot-section-head">
+      <p class="lot-kicker">The Happy Paws community</p>
+      <h2 id="community-heading">Rescue takes a community</h2>
+      <p>Fosterers give cats a quiet place to land. Volunteers do the work behind the scenes. Supporters help us say yes when another cat needs us.</p>
+      {% if site.social.facebook %}<a class="btn btn-primary" href="{{ site.social.facebook | escape }}">Follow Happy Paws on Facebook {{ icon('arrow', 18) }}</a>{% endif %}
+    </header>
+    <div class="lot-community-panel">
+      <div>
+        <h3>What supporters say</h3>
+        {% if lottery.testimonials.length %}
+        {% for testimonial in lottery.testimonials %}
+        <figure class="lot-testimonial"><blockquote><p>“{{ testimonial.quote | escape }}”</p></blockquote><figcaption>{{ testimonial.name | escape }}</figcaption></figure>
+        {% endfor %}
+        {% else %}<p>We’ll share stories from Happy Paws supporters here with their permission.</p>{% endif %}
+      </div>
+      <div>
+        <h3>Rescue in numbers</h3>
+        {% if lottery.rescueStats.length %}
+        <dl class="lot-stats">
+          {% for stat in lottery.rescueStats %}<div><dt>{{ stat.label | escape }}</dt><dd><strong>{{ stat.value | escape }}</strong><small>{{ stat.period | escape }}</small></dd></div>{% endfor %}
+        </dl>
+        {% else %}<p>Verified rescue figures will appear here when they’re available.</p>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>

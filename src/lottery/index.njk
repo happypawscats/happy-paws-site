@@ -1,0 +1,230 @@
+---
+layout: base.njk
+title: Happy Paws Lottery
+description: Find out how the Happy Paws Cat Rescue lottery helps fund food, foster care and veterinary treatment for cats in need, and how to take part.
+css: [pages/lottery]
+js: [lottery]
+---
+{% from "lottery-icon.njk" import icon %}
+{% set steps = [
+  { icon: 'ticket', title: 'Choose your tickets', copy: 'Select how many lottery entries you want from the options for the draw.' },
+  { icon: 'heart', title: 'Support the cats', copy: 'Your entry helps fund food, veterinary treatment, medication and essential rescue supplies.' },
+  { icon: 'gift', title: 'Be in with a chance to win', copy: 'Your ticket gives you a chance to win one of the prizes advertised for the draw.' }
+] %}
+{% set impact = [
+  { icon: 'medical', title: 'Emergency veterinary care', copy: 'When an injured cat arrives, funds can help pay for an urgent exam, pain relief or an operation that can’t wait.' },
+  { icon: 'pill', title: 'Medication & follow-up care', copy: 'A course of medicine and a return visit to the vet can give a poorly cat the time and care they need to recover.' },
+  { icon: 'bowl', title: 'Kitten food & daily meals', copy: 'Kitten formula and age-appropriate food help little ones grow, while regular meals help underweight cats build their strength.' },
+  { icon: 'home', title: 'Bedding & litter', copy: 'Fresh litter and a soft, washable bed make a foster room feel safer from the very first night.' },
+  { icon: 'box', title: 'Essential rescue supplies', copy: 'Carriers, cleaning supplies and spare blankets help volunteers bring cats in safely and get a space ready for the next arrival.' }
+] %}
+<main id="main" class="lottery">
+  <section class="lot-hero on-dark" aria-labelledby="lottery-title">
+    <div class="wrap lot-hero-grid">
+      <div class="lot-hero-copy">
+        <p class="lot-kicker">{{ icon('ticket', 19) }} The Happy Paws Lottery</p>
+        <h1 id="lottery-title"><span>Your Chance to Win.</span> <span class="lot-hero-accent">Their Chance at Life.</span></h1>
+        <p class="lot-intro">Enter the Happy Paws Lottery for the chance to win fantastic prizes while helping us rescue, protect and care for vulnerable cats who deserve a second chance.</p>
+        <div class="lot-hero-action">
+          <a class="btn btn-donate" href="#entry">Enter the Lottery {{ icon('arrow', 20) }}</a>
+          {% if not lottery.live %}<a class="lot-hero-status" href="#launch-updates">{{ 'Lottery coming soon' if lottery.firstDrawAhead else 'Entries closed' }}</a>{% endif %}
+        </div>
+      </div>
+      {% if lottery.heroPhoto %}
+      <figure class="lot-hero-photo">
+        <img src="{{ lottery.heroPhoto.image | escape }}"{% if lottery.heroPhoto.smallImage %} srcset="{{ lottery.heroPhoto.smallImage | escape }} {{ lottery.heroPhoto.smallWidth }}w, {{ lottery.heroPhoto.image | escape }} {{ lottery.heroPhoto.width }}w" sizes="(max-width: 760px) 92vw, (max-width: 1200px) 46vw, 540px"{% endif %} width="{{ lottery.heroPhoto.width }}" height="{{ lottery.heroPhoto.height }}" alt="{{ lottery.heroPhoto.alt | escape }}" fetchpriority="high" decoding="async">
+        <figcaption>{{ icon('heart', 19) }} Every entry helps us care for cats in need</figcaption>
+      </figure>
+      {% endif %}
+    </div>
+  </section>
+
+  <nav class="lot-jump" aria-label="On this page">
+    <div class="wrap">
+      <a href="#how-it-works">How it works</a>{% if lottery.preview or lottery.hasRescueStories %}<a href="#rescue-stories">Rescue stories</a>{% endif %}<a href="#entry">Tickets</a><a href="#prizes">Prizes</a><a href="#impact">Your impact</a><a href="#community">Community</a><a href="#winners">Winners</a><a href="#faq">FAQs</a><a href="#terms">Terms</a>
+    </div>
+  </nav>
+
+  <section id="how-it-works" class="lot-section wrap" aria-labelledby="how-heading">
+    <header class="lot-section-head">
+      <p class="lot-kicker">Taking part</p>
+      <h2 id="how-heading">How the lottery works</h2>
+    </header>
+    <ol class="lot-steps">
+      {% for step in steps %}
+      <li class="lot-step">
+        <div class="lot-step-top"><span class="lot-icon">{{ icon(step.icon) }}</span><span class="lot-step-number" aria-hidden="true">0{{ loop.index }}</span></div>
+        <h3>{{ step.title }}</h3><p>{{ step.copy }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  {% include "lottery-stories.njk" %}
+
+  <section class="lot-entry lot-section" id="entry" aria-labelledby="entry-heading">
+    <div class="wrap lot-entry-grid">
+      <header class="lot-section-head">
+        <p class="lot-kicker">Lottery tickets</p>
+        <h2 id="entry-heading">Choose your tickets</h2>
+        {% if lottery.preview %}
+        <p>Try the ticket selector below. No tickets are on sale and no payment details are collected here.</p>
+        {% elif lottery.live %}
+        <p>Choose how many entries you’d like, then check the total before continuing to the lottery provider.</p>
+        {% else %}
+        <p>We’re not accepting entries at the moment. In the meantime, there are plenty of other ways to help the cats.</p>
+        {% endif %}
+        <dl class="lot-draw-meta">
+          <div><dt>Price per ticket</dt><dd>{{ (lottery.ticketPrice or 'To be confirmed') | escape }}</dd></div>
+          <div><dt>Draw date</dt><dd>{{ (lottery.drawDate or 'To be confirmed') | escape }}</dd></div>
+          <div><dt>Entries close</dt><dd>{{ (lottery.closingDate or 'To be confirmed') | escape }}</dd></div>
+          {% if not lottery.maxTicketsPerOrder and not lottery.maxTicketsPerPerson %}
+          <div><dt>Ticket limits</dt><dd>See the lottery terms when published</dd></div>
+          {% endif %}
+          {% if lottery.maxTicketsPerOrder %}<div><dt>Max. per order</dt><dd>{{ lottery.maxTicketsPerOrder }}</dd></div>{% endif %}
+          {% if lottery.maxTicketsPerPerson %}<div><dt>Max. per person</dt><dd>{{ lottery.maxTicketsPerPerson }}</dd></div>{% endif %}
+        </dl>
+        <a class="link" href="#terms">Read the lottery information {{ icon('arrow', 18) }}</a>
+      </header>
+      <div class="lot-entry-card" data-lottery-entry data-price="{{ lottery.pricePence or '' }}"{% if lottery.maxQuantity %} data-max="{{ lottery.maxQuantity }}"{% endif %}{% if lottery.live %} data-opens="{{ lottery.opensAt }}" data-closes="{{ lottery.closesAt }}"{% endif %}>
+        <div class="lot-entry-card-head">
+          <span class="lot-icon">{{ icon('ticket') }}</span>
+          <h3>Your entry</h3>
+          <span class="lot-pill" data-entry-status>{{ 'Entries open' if lottery.live else ('Not yet on sale' if lottery.firstDrawAhead else 'Closed') }}</span>
+        </div>
+        {% if (lottery.preview or lottery.live) and lottery.options.length %}
+        <fieldset class="lot-options" data-entry-controls>
+          <legend>Available ticket quantities</legend>
+          <div class="lot-option-grid">
+          {% for option in lottery.options %}
+            <label><input type="radio" name="lottery-quantity" value="{{ option.quantity }}"{% if option.checkoutUrl %} data-checkout="{{ option.checkoutUrl | escape }}"{% endif %}{% if loop.first %} checked{% endif %}><span>{{ option.quantity }} {{ 'ticket' if option.quantity == 1 else 'tickets' }}</span>{% if option.total %}<small>{{ option.total }}</small>{% endif %}</label>
+          {% endfor %}
+          </div>
+        </fieldset>
+        {% elif lottery.preview %}
+        <div class="lot-quantity" data-entry-controls>
+          <span id="quantity-label">Tickets <small>Try the selector</small></span>
+          <div class="lot-stepper" role="group" aria-labelledby="quantity-label">
+            <button type="button" data-adjust="-1" aria-label="Remove one ticket" disabled>−</button>
+            <output data-quantity aria-label="Ticket quantity" aria-live="polite">1</output>
+            <button type="button" data-adjust="1" aria-label="Add one ticket" disabled>+</button>
+          </div>
+        </div>
+        {% endif %}
+        {% if lottery.preview or lottery.live %}
+        {% set startingQuantity = lottery.options[0].quantity if lottery.options.length else 1 %}
+        <div class="lot-total"><span><b>Total</b><small data-ticket-summary>{{ startingQuantity }} {{ 'ticket' if startingQuantity == 1 else 'tickets' }} selected</small></span><strong data-total role="status">{{ ((lottery.options[0].total if lottery.options.length else lottery.ticketPrice) or 'To be confirmed') | escape }}</strong></div>
+        {% endif %}
+        <a class="btn btn-donate btn-block lot-checkout" data-checkout-button role="link" aria-disabled="true">Continue to checkout {{ icon('arrow', 20) }}</a>
+        <p class="lot-entry-note">{{ icon('shield', 16) }} <span data-entry-note>{{ 'Payment takes place on the lottery provider’s checkout page.' if lottery.live else 'Checkout is not open. No payment is taken here.' }}</span></p>
+        <noscript><p class="lot-entry-note">Enable JavaScript to use the ticket selector{% if lottery.live %} and continue to checkout{% endif %}.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  {% if not lottery.live %}{% include "lottery-notification.njk" %}{% endif %}
+
+  <section class="lot-section wrap" id="prizes" aria-labelledby="prizes-heading">
+    <header class="lot-section-head">
+      <p class="lot-kicker">The draw</p><h2 id="prizes-heading">Lottery prizes</h2>
+    </header>
+    {% if lottery.prizes.length %}
+    <div class="lot-prize-grid">
+      {% for prize in lottery.prizes %}
+      <article class="lot-prize">
+        <img src="{{ prize.image | escape }}" alt="{{ prize.alt | escape }}" loading="lazy" decoding="async" width="720" height="450">
+        <div><h3>{{ prize.title | escape }}</h3><p>{{ prize.description | escape }}</p>{% if prize.value %}<p class="lot-prize-value">Estimated value: {{ prize.value | escape }}</p>{% endif %}</div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="lot-empty lot-prize-empty"><span class="lot-prize-art">{{ icon('gift', 64) }}</span><div><h3>Prizes to be announced</h3><p>We’ll share photos, descriptions and estimated values for confirmed prizes before tickets go on sale.</p></div></div>
+    {% endif %}
+  </section>
+
+  <section class="lot-section lot-impact" id="impact" aria-labelledby="impact-heading">
+    <div class="wrap">
+      <header class="lot-section-head">
+        <p class="lot-kicker">Your impact</p><h2 id="impact-heading">Where the money goes</h2>
+        <p>From the first emergency vet visit to the clean blanket waiting in a foster home, lottery funds help cover what a cat needs to feel safe and get well.</p>
+      </header>
+      <ul class="lot-impact-grid">
+        {% for item in impact %}
+        <li><span class="lot-icon">{{ icon(item.icon) }}</span><h3>{{ item.title }}</h3><p>{{ item.copy }}</p></li>
+        {% endfor %}
+        <li class="lot-charity"><img src="/images/logo.png" alt="" width="260" height="154" loading="lazy" decoding="async"><h3>{{ site.name }}</h3><p>Registered Charity Number: <strong>{{ site.charityNumber }}</strong></p></li>
+      </ul>
+    </div>
+  </section>
+
+  {% include "lottery-community.njk" %}
+
+  <section class="lot-section wrap lot-information" aria-label="Lottery information">
+    <section id="winners" aria-labelledby="winners-heading">
+      <header class="lot-section-head"><p class="lot-kicker">Draw results</p><h2 id="winners-heading">Previous winners</h2></header>
+      {% if lottery.winners.length %}
+      <ul class="lot-winners">
+        {% for winner in lottery.winners %}
+        <li><span class="lot-icon">{{ icon('trophy') }}</span><div><h3>{{ winner.name | escape }}</h3><p>{{ winner.prize | escape }} · Draw date: {{ winner.drawDate | escape }}</p></div></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="lot-empty"><span class="lot-icon">{{ icon('trophy') }}</span><div><h3>No results published yet</h3><p>We’ll share draw results here and only publish a winner’s name with their permission.</p></div></div>
+      {% endif %}
+    </section>
+
+    {% set questions = [
+      { question: 'How do I enter?', answer: 'When entries are open, select one of the available ticket quantities, check your total and follow the checkout link. The preview does not take payments.' if lottery.preview else 'When entries are open, select one of the available ticket quantities, check your total and follow the checkout link.', link: 'Go to tickets', href: '#entry' },
+      { question: 'How much does a ticket cost?', answer: ('Each ticket costs ' + lottery.ticketPrice + '.') if lottery.ticketPrice else 'The ticket price hasn’t been confirmed yet. It will be shown before entries open.' },
+      { question: 'Where does the money go?', answer: 'Lottery funds help cover veterinary care, medicine, food, fostering and essential rescue equipment.', link: 'See where the money goes', href: '#impact' },
+      { question: 'When will the draw take place?', answer: lottery.drawDate or 'We’ll publish the draw date before entries open.' },
+      { question: 'How will winners be contacted?', answer: lottery.terms.winnerContact or 'We’ll confirm how winners will be contacted in the lottery terms before entries open.' },
+      { question: 'How are winners selected?', answer: lottery.terms.drawProcedure or 'The lottery terms will explain how the draw works and how winners are selected before entries open.' },
+      { question: 'Can I enter more than once?', answer: 'The ticket selector lists the available quantities. Check the lottery terms for any limits on repeat purchases or total entries.', link: 'See lottery terms', href: '#terms' },
+      { question: 'How can I contact Happy Paws?', answer: 'Send us a message through our contact page if you have a lottery question.', link: 'Contact Happy Paws', href: '/contact/' }
+    ] %}
+    <section id="faq" aria-labelledby="faq-heading">
+      <header class="lot-section-head"><p class="lot-kicker">Good to know</p><h2 id="faq-heading">Frequently asked questions</h2></header>
+      <div class="lot-faq-list">
+        {% for item in questions %}
+        <details class="faq"><summary>{{ item.question }}<span class="chev">{{ icon('chevron', 20) }}</span></summary><p class="faq-a">{{ item.answer | escape }}{% if item.link %} <a href="{{ item.href }}">{{ item.link }}</a>{% endif %}</p></details>
+        {% endfor %}
+      </div>
+    </section>
+  </section>
+
+  <section id="terms" class="lot-terms lot-section" aria-labelledby="terms-heading">
+    <div class="wrap">
+      <div class="lot-terms-card">
+        <header class="lot-section-head">
+          <p class="lot-kicker">{{ icon('shield', 20) }} Before you enter</p><h2 id="terms-heading">Lottery terms and eligibility</h2>
+          <p>{% if lottery.live %}Please read the full terms and conditions before buying a ticket.{% else %}Before entries can open, we must confirm the full rules, the applicable UK lottery registration or licence and the arrangements for taking payments.{% endif %}</p>
+          {% if lottery.terms.url %}<a class="link" href="{{ lottery.terms.url | escape }}">Read the full terms and conditions {{ icon('arrow', 18) }}</a>{% endif %}
+        </header>
+        {% set rules = [
+          { title: 'Eligibility', copy: lottery.terms.eligibility }, { title: 'Age restrictions', copy: lottery.terms.ageRestriction },
+          { title: 'Draw procedures', copy: lottery.terms.drawProcedure }, { title: 'Refund arrangements', copy: lottery.terms.refundArrangements },
+          { title: 'UK lottery registration or licence', copy: lottery.terms.registration }
+        ] %}
+        <dl class="lot-rules">{% for rule in rules %}<div><dt>{{ rule.title }}</dt><dd>{{ (rule.copy or 'To be confirmed') | escape }}</dd></div>{% endfor %}</dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="lot-final on-dark" aria-labelledby="final-heading">
+    <div class="wrap lot-final-grid">
+      <div class="lot-final-copy">
+        <p class="lot-kicker">{{ icon('heart', 19) }} A second chance</p>
+        <h2 id="final-heading">Every Ticket Makes a Difference</h2>
+        <p>From a warm bed on the first night to the vet care that helps a cat recover, your support makes it possible to say yes to the next cat who needs us.</p>
+        <a class="btn btn-donate" href="#entry">Enter the Lottery {{ icon('arrow', 20) }}</a>
+        {% if not lottery.live %}<a class="lot-give" href="/donate/">Prefer to give directly? Donate to Happy Paws</a>{% endif %}
+      </div>
+      {% if lottery.finalPhoto %}
+      <img src="{{ lottery.finalPhoto.image | escape }}" width="{{ lottery.finalPhoto.width }}" height="{{ lottery.finalPhoto.height }}" alt="{{ lottery.finalPhoto.alt | escape }}" loading="lazy" decoding="async">
+      {% else %}
+      <img src="/images/lottery-kitten.webp" width="760" height="507" alt="A ginger kitten peeking out from a soft blanket" loading="lazy" decoding="async">
+      {% endif %}
+    </div>
+  </section>
+</main>

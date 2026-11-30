@@ -32,6 +32,16 @@ eleventyComputed:
 </div>
 </div></div></section>
 
+{% if lottery.visible and not lottery.preview %}
+<section class="sec" style="background:#F5CDD6" aria-labelledby="lottery-link-h">
+<div class="wrap">
+<h2 class="h2" id="lottery-link-h">Happy Paws Lottery</h2>
+<p class="lede" style="margin:16px 0 24px">Find out how the charity lottery helps cats in need.</p>
+<a class="btn btn-primary" href="/lottery/">See the lottery</a>
+</div>
+</section>
+{% endif %}
+
 <!-- Newsletter -->
 {% include "newsletter.njk" %}
 </main>
