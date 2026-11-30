@@ -1,10 +1,19 @@
 {
-  "name": "Oreo",
-  "age_band": "",
-  "age_text": "",
-  "sex": "",
+  "photos": [
+    {
+      "focus": "middle",
+      "image": "/images/cat-photos/916889516_1120821820736181_2434835927573663208_n.jpg"
+    }
+  ],
+  "sex": "Male",
+  "good_with": "Great with young children and other cats. Not dog tested.",
   "reserved": false,
-  "story": "",
-  "listed": "2026-09-28",
-  "photos": []
+  "name": "Oreo",
+  "colour": "Black & White",
+  "age_text": "7 Months",
+  "donation": "100",
+  "story": "Oreo came into our care from a breeding environment where a breeder had been breeding British Shorthair cats. Unfortunately, mum had accidentally been mated with a moggie, resulting in Oreo and his four siblings being British Shorthair crosses rather than fully pedigree kittens. Because they weren't pedigree, the breeder was planning to get rid of them, so we stepped in to give them the chance of a better future.\n\nNow Oreo is safe with us, and we couldn't be happier to have him. He's a lovely boy with a wonderfully affectionate nature and so much love to give. We believe every cat deserves to be cherished, regardless of their pedigree, and Oreo deserves nothing less than a loving home where he will be adored for the rest of his life.",
+  "age_band": "Kitten",
+  "health": "Microchipped  Fully vaccinated  Spayed  Flea treated  Worm treated  Insured",
+  "listed": "2026-09-28"
 }
