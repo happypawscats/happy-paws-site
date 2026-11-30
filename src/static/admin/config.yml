@@ -1196,105 +1196,75 @@ collections:
       - label: Short description (search results)
         name: description
         widget: text
-    - label: 'Section 1: Ways to help'
-      name: s1
+    - label: Hero
+      name: hero
       widget: object
       collapsed: true
       fields:
-      - label: 'Main heading: “Ways to help”'
-        name: h1
-        widget: text
-        hint: Words in ==double equals signs== show in colour. A new line starts a new line on the page.
-      - label: 'Paragraph: “Adoption isn’t the only way you can su…”'
-        name: p
+      - {label: Heading, name: heading, widget: string}
+      - {label: Heading accent, name: accent, widget: string}
+      - {label: Introduction, name: description, widget: text}
+      - &help_photo {label: Photo, name: image, widget: image, choose_url: false}
+      - &help_alt {label: Photo description (for screen readers), name: alt, widget: text}
+      - {label: Photo caption, name: caption, widget: string, required: false}
+    - label: Support opportunities
+      name: opportunities
+      widget: list
+      collapsed: true
+      summary: '{{fields.heading}}'
+      fields:
+      - {label: Heading, name: heading, widget: string}
+      - {label: Description, name: description, widget: text}
+      - {label: Link label, name: action, widget: string}
+      - label: Destination
+        name: destination
         widget: string
-      - label: 'Paragraph 2: “If you would like to help us but are n…”'
-        name: p2
-        widget: text
-      - label: 'Button: “Donate”'
-        name: btn
+        hint: Enter an existing site path such as /contact/, a full HTTPS address, or wishlist, vinted or facebook to use the site settings.
+        pattern: ['^(?:/(?!/)[^\s]*|https://[^\s]+|wishlist|vinted|facebook)$', Enter an existing site path or HTTPS address.]
+      - *help_photo
+      - *help_alt
+      - &help_position
+        label: Photo focus (horizontal and vertical)
+        name: position
         widget: string
-      - label: 'Button 2: “Foster a cat”'
-        name: btn2
-        widget: string
-      - label: 'Photo: “A black-and-white tuxedo cat sitti…”'
-        name: img
-        widget: image
-        choose_url: false
-        hint: Use a photo under 1 MB if you can (the editing guide shows how to shrink one).
-      - label: Photo description (for screen readers)
-        name: alt
-        widget: text
-        hint: Describe the photo in one short sentence, for people who cannot see it.
-    - label: 'Section 2: Five ways to give'
-      name: s2
+        required: false
+        hint: Enter two percentages, such as 50% 40%. Lower the second number to show more of the top.
+        pattern: ['^(?:100|[0-9]{1,2})% (?:100|[0-9]{1,2})%$', Enter two percentages separated by a space.]
+    - label: The real cost of rescue
+      name: impact
       widget: object
       collapsed: true
       fields:
-      - label: 'Heading: “Five ways to give”'
-        name: h2
+      - {label: Heading, name: heading, widget: string}
+      - {label: Average rehoming cost, name: amount, widget: string}
+      - label: Explanation
+        name: description
         widget: text
-        hint: A new line starts a new line on the page.
-      - label: 'Subheading: “Donate”'
-        name: h3
-        widget: string
-      - label: 'Paragraph: “It costs, on average, £200 to rehome a…”'
-        name: p
-        widget: text
-      - label: 'Button: “Donate”'
-        name: btn
-        widget: string
-      - label: 'Subheading 2: “Foster”'
-        name: h32
-        widget: string
-      - label: 'Paragraph 2: “Fostering is the vital stepping stone…”'
-        name: p2
-        widget: text
-      - label: 'Link: “About fostering”'
-        name: link
-        widget: string
-      - label: 'Subheading 3: “Fundraise”'
-        name: h33
-        widget: string
-      - label: 'Paragraph 3: “As a registered charity we rely on fun…”'
-        name: p3
-        widget: text
-      - label: 'Link 2: “Talk to us”'
-        name: link2
-        widget: string
-      - label: 'Subheading 4: “Wish list”'
-        name: h34
-        widget: string
-      - label: 'Paragraph 4: “We are always in need of supplies, so…”'
-        name: p4
-        widget: text
-      - label: 'Link 3: “Open our Wish List”'
-        name: link3
-        widget: string
-      - label: 'Subheading 5: “Shop our Vinted”'
-        name: h35
-        widget: string
-      - label: 'Paragraph 5: “Vinted is our main way of raising mone…”'
-        name: p5
-        widget: text
-      - label: 'Link 4: “Visit our Vinted shop”'
-        name: link4
-        widget: string
-    - label: 'Section 3: £200 is what it costs us, on average, to r'
-      name: s3
+        hint: Keep {amount} in the text so it uses the same amount as the large statistic.
+      - *help_photo
+      - *help_alt
+    - label: Rescue stories
+      name: stories
+      widget: list
+      collapsed: true
+      summary: '{{fields.name}}'
+      fields:
+      - {label: Cat name or story title, name: name, widget: string}
+      - *help_photo
+      - *help_alt
+      - *help_position
+      - {label: Their story, name: story, widget: text}
+      - {label: The care they received, name: care, widget: text}
+      - {label: Their progress or happy ending, name: outcome, widget: text}
+    - label: Final donation section
+      name: closing
       widget: object
       collapsed: true
       fields:
-      - label: 'Heading: “£200 is what it costs us, on average,…”'
-        name: h2
-        widget: string
-        hint: Words in ==double equals signs== show in colour.
-      - label: 'Paragraph: “If a cat needs medical attention, it c…”'
-        name: p
-        widget: text
-      - label: 'Button: “Donate now”'
-        name: btn
-        widget: string
+      - {label: Heading, name: heading, widget: string}
+      - {label: Description, name: description, widget: text}
+      - *help_photo
+      - *help_alt
   - name: donate
     label: Donate
     file: src/_data/text/donate.json

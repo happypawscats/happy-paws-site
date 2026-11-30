@@ -55,6 +55,10 @@ Every page's text lives in `src/_data/text/<page>.json` and is shown by the page
 
 To add editable wording to a page: put the string in the page's JSON file, show it with `{{ text.<page>... }}` in the template, and add a field with the same name to `src/static/admin/config.yml`. `npm run test:cms` fails if the three disagree.
 
+For **Pages → Ways to help**, add or reorder support opportunities and rescue stories directly in the editor. Keep `{amount}` in the rehoming-cost explanation so it stays in sync with the large figure. Use photos of the cats named in each story; if a cat's name or details aren't known, use an accurate story title instead of guessing.
+
+The initial page photos were reused from the former Happy Paws website: [home](https://web.archive.org/web/20260807153247/https://www.happypawscatrescue.org/), [support](https://web.archive.org/web/20260807151720/https://www.happypawscatrescue.org/support), [about](https://web.archive.org/web/20260710110938/https://www.happypawscatrescue.org/about), and [news](https://web.archive.org/web/20260710110309/https://www.happypawscatrescue.org/news). The three story photos came from the matching adopter accounts on the [former testimonials page](https://web.archive.org/web/20260807151720/https://www.happypawscatrescue.org/testimonials).
+
 To try the editor on your own computer: `npm start` in one terminal, `npm run cms:local` in another, then open `http://localhost:8080/admin/` and choose Login. Edits then go to your local files, not to GitHub.
 
 Setting it up for the charity (the GitHub sign-in and the editor's access) is in `features/content-management` in the project docs and in `happy-paws-cms-setup.pdf`. Photos the editor adds go to `src/images/` (cat photos to `src/images/cat-photos/`); there is no automatic resizing, so ask the client to keep them under about 1 MB.

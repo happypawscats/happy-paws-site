@@ -17,7 +17,13 @@
 <div style="display:flex; align-items:center; gap:8px">
 <nav aria-label="Main" class="nav-links" style="display:flex; align-items:center; gap:4px">
 <a class="nav-a" href="/cats/"{% if current == "adopt" %} aria-current="page"{% endif %}>{{ text.header.s2.link }}</a>
+<div class="nav-help" data-help-dropdown>
 <a class="nav-a" href="/ways-to-help/"{% if current == "help" %} aria-current="page"{% endif %}>{{ text.header.s2.link2 }}</a>
+<button type="button" class="nav-help-toggle" aria-label="More ways to help" aria-expanded="false" aria-controls="desktop-help-links" hidden><span class="nav-help-chevron" aria-hidden="true"></span></button>
+<div class="nav-help-panel" id="desktop-help-links" hidden>
+{% include "help-nav-links.njk" %}
+</div>
+</div>
 <a class="nav-a" href="/about/"{% if current == "about" %} aria-current="page"{% endif %}>{{ text.header.s2.link3 }}</a>
 <a class="nav-a" href="/contact/"{% if current == "contact" %} aria-current="page"{% endif %}>{{ text.header.s2.link4 }}</a>
 </nav>
@@ -28,7 +34,10 @@
 <nav id="mobile-menu" hidden class="menu-panel" aria-label="Main" style="border-top:1px solid #C4CEDD; background:#ffffff">
 <div class="wrap" style="padding-bottom:8px">
 <a class="menu-a" href="/cats/"{% if current == "adopt" %} aria-current="page"{% endif %}>Adopt a cat<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#CC1264" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></a>
-<a class="menu-a" href="/ways-to-help/"{% if current == "help" %} aria-current="page"{% endif %}>Ways to help<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#CC1264" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></a>
+<details class="menu-help"{% if current == "help" %} data-current-section{% endif %}>
+<summary class="menu-a menu-help-summary">{{ text.header.s2.link2 }}<span class="nav-help-chevron" aria-hidden="true"></span></summary>
+{% include "help-nav-links.njk" %}
+</details>
 <a class="menu-a" href="/about/"{% if current == "about" %} aria-current="page"{% endif %}>About us<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#CC1264" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></a>
 <a class="menu-a" href="/contact/"{% if current == "contact" %} aria-current="page"{% endif %}>Contact<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#CC1264" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></a>
 </div>
