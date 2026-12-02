@@ -6,16 +6,16 @@
   "donate": {
     "links": {
       "monthly": {
-        "3": "",
-        "5": "",
-        "10": ""
+        "3": "https://buy.stripe.com/4gMfZa8Ht5CAerR0p36AM01",
+        "5": "https://buy.stripe.com/aFa9AM1f10igcjJb3H6AM02",
+        "10": "https://buy.stripe.com/cNi3co3n9e965Vl1t76AM03"
       },
       "oneoff": {
         "10": "",
         "25": "",
         "50": "",
         "200": "",
-        "other": ""
+        "other": "https://donate.stripe.com/eVq28kf5RfdagzZefT6AM00"
       }
     },
     "note": "One Stripe payment link per amount. Paste each link between the quotes. The amounts shown on the site are the numbers in this list, so to change an amount, change its number and its link. 'other' is the link where the donor chooses what to pay (one-off only). A gift whose link is empty shows a 'not switched on yet' message."
